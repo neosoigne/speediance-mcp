@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "speediance-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Unofficial, free MCP server for Speediance Gym Monster training data (a self-hosted GM Manager alternative)"
 readme = "README.md"
 license = { text = "MIT" }

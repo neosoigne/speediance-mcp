@@ -1,4 +1,4 @@
-"""The MCP server: 28 tools over one Speediance account."""
+"""The MCP server: 34 tools over one Speediance account."""
 
 from __future__ import annotations
 
@@ -54,6 +54,8 @@ EXERCISE MARKS — ★preferred and ⊘avoided movements:
 
 TEMPLATES — accounts hold a limited number of custom workouts. Prefer update_workout over creating new
 ones, and never delete a template to make room without asking. After create/update, check `verified`.
+The user's own custom movements (made in the app) are not in the library: list_custom_movements finds them
+inside templates, and create/update_workout and add_exercise_to_workouts accept them by name or actionLibraryId.
 
 OFF-MACHINE TRAINING — work done away from the Gym Monster (hotel gyms, free weights, travel):
 - When the user describes training that did NOT happen on the machine, record it with
@@ -78,7 +80,7 @@ TOOLS = (
     exercises.list_exercises, exercises.get_exercise, exercises.mark_exercise, exercises.list_accessories,
     exercises.get_exercise_history,
     workouts.list_my_workouts, workouts.get_workout, workouts.create_workout, workouts.update_workout,
-    workouts.delete_workout,
+    workouts.add_exercise_to_workouts, workouts.list_custom_movements, workouts.delete_workout,
     calendar.schedule_workout, calendar.unschedule_workout, calendar.browse_programs,
     memory_tools.get_preferences, memory_tools.set_preferences, memory_tools.remember_fact, memory_tools.forget_fact,
     memory_tools.list_facts, memory_tools.import_facts,

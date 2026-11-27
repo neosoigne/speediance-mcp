@@ -317,6 +317,8 @@ data dir; `create_workout` and `update_workout` flag any avoided exercise they w
 | `get_workout` | One workout's full prescription |
 | `create_workout` | Create a workout (verified by reading it back) |
 | `update_workout` | Edit a workout in place |
+| `add_exercise_to_workouts` | Add one movement to several workouts at once, keeping the rest |
+| `list_custom_movements` | Your own custom movements, found inside your workouts |
 | `delete_workout` | Delete a workout |
 | `schedule_workout` | Put a workout on a day |
 | `unschedule_workout` | Take a workout off a day |
@@ -334,7 +336,7 @@ data dir; `create_workout` and `update_workout` flag any avoided exercise they w
 19 of these use GM Manager's tool names and, for most, its parameter names (`template_id`, `groupId`,
 `add`...), so prompts written for GM Manager keep working: `check_connection`, `get_calendar`,
 `get_session_detail`, `get_exercise_history`, `get_athlete_snapshot`, `get_strength_profile`, `list_exercises`,
-`mark_exercise`, `list_my_workouts`, `get_workout`, `create_workout`, `update_workout`, `delete_workout`,
+`mark_exercise`, `list_my_workouts`, `get_workout`, `create_workout`, `update_workout`, `add_exercise_to_workouts`, `list_custom_movements`, `delete_workout`,
 `schedule_workout`, `suggest_load`, `get_preferences`, `set_preferences`, `remember_fact` and `forget_fact`.
 The other 13 are new: `get_heart_rate`, `get_training_stats`, `compare_sessions`, `get_exercise`,
 `list_accessories`, `unschedule_workout`, `browse_programs`, `list_facts`, `import_facts`,

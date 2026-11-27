@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import math
 
+from .parsing import kind_of
+
 KG_LB_SCALE = 2.2
 MAX_WEIGHT = 1000.0
 
@@ -171,6 +173,13 @@ def build_template(name: str, specs: list[dict], *, unit: str, device_type: int,
     return body
 
 
+def stored_kind(action: dict) -> str:
+    """A template entry's kind from its own fields, for movements absent from the library (the
+    user's custom movements). Template entries carry the same completionMethod as library items."""
+    return kind_of({"completionMethod": _int(action.get("completionMethod"), 1),
+                    "dataStatType": action.get("dataStatType")})
+
+
 def read_template(detail: dict) -> dict:
     actions = sorted((detail or {}).get("actionLibraryList") or [], key=lambda a: a.get("sort") or 0)
     exercises = []
@@ -187,6 +196,8 @@ def read_template(detail: dict) -> dict:
                          "side": side if side in (1, 2) else None,
                          "rest": _int(rests[i], None) if i < len(rests) else None})
         exercises.append({"name": action.get("title") or "", "actionLibraryId": action.get("actionLibraryId"),
+                          "groupId": action.get("groupId"), "storedKind": stored_kind(action),
+                          "isCustom": bool(action.get("isCustom")),
                           "presetId": action.get("templatePresetId"), "sets": sets,
                           "sportMode": action.get("sportMode"),
                           "selectCompletionMethod": action.get("selectCompletionMethod")})

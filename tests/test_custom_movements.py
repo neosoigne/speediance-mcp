@@ -95,5 +95,17 @@ class TestCustomMovements(unittest.TestCase):
         self.assertTrue(got["results"][1]["verified"])
 
 
+class TestCustomSessionWeights(unittest.TestCase):
+    def test_weight_comes_from_volume_when_no_weight_arrays(self):
+        from speediance_mcp.speediance.parsing import parse_list_exercises
+        sets = [{"finishedCount": 15, "targetCount": 15, "capacity": c, "time": 15, "leftRight": 0}
+                for c in (300.0, 600.0, 900.0)]
+        ex = parse_list_exercises([{"actionLibraryGroupId": 77001, "actionLibraryName": "Sam Sulek Curl",
+                                    "completionMethod": 1, "finishedReps": sets}])[0]
+        self.assertEqual(ex["weights"], [20.0, 40.0, 60.0])
+        self.assertTrue(ex["setLog"][0]["weightFromVolume"])
+        self.assertEqual(ex["volume"], 1800.0)
+
+
 if __name__ == "__main__":
     unittest.main()

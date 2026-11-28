@@ -96,6 +96,9 @@ def _list_set(kind: str, raw: dict, index: int) -> dict:
     }
     if kind == "reps":
         load = set_load(detail, side)
+        capacity = _num(raw.get("capacity"))
+        if load is None and capacity and done:  # custom movements store no weight arrays, only capacity
+            load, entry["weightFromVolume"] = capacity / done, True  # = reps x load on all cables used
         entry["weight"] = round(load, 1) if load is not None else None
     if kind == "level":
         levels = nums(raw.get("level")) or nums(detail.get("level"))
